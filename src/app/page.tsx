@@ -3,6 +3,8 @@
 import {
   BarChart3,
   CalendarClock,
+  ChevronDown,
+  ChevronRight,
   CheckCircle2,
   CircleDollarSign,
   ClipboardList,
@@ -728,6 +730,7 @@ export default function HomePage() {
     useState<IngredientFormState>(defaultIngredientForm);
   const [editingIngredientId, setEditingIngredientId] = useState<string | null>(null);
   const [recipeForm, setRecipeForm] = useState<RecipeFormState>(defaultRecipeForm);
+  const [selectedUserRecipeId, setSelectedUserRecipeId] = useState<string | null>(null);
   const [externalRecipes, setExternalRecipes] = useState<ExternalRecipe[]>([]);
   const [externalRecipeStatus, setExternalRecipeStatus] =
     useState<ExternalRecipeStatus>("idle");
@@ -1228,6 +1231,7 @@ export default function HomePage() {
       ...current,
       userRecipes: [recipe, ...current.userRecipes],
     }));
+    setSelectedUserRecipeId(recipe.id);
     setRecipeForm(defaultRecipeForm());
   }
 
@@ -1240,6 +1244,7 @@ export default function HomePage() {
       ...current,
       userRecipes: current.userRecipes.filter((recipe) => recipe.id !== id),
     }));
+    setSelectedUserRecipeId((current) => (current === id ? null : current));
   }
 
   function addIngredientDictionaryItem(event: FormEvent<HTMLFormElement>) {
@@ -1618,6 +1623,7 @@ export default function HomePage() {
     setEditingIngredientId(null);
     setIngredientForm(defaultIngredientForm());
     setRecipeForm(defaultRecipeForm());
+    setSelectedUserRecipeId(null);
     setEditingIngredientDictionaryId(null);
     setIngredientDictionaryForm(defaultIngredientDictionaryForm());
     setCookingForm(defaultCookingForm());
@@ -1722,6 +1728,7 @@ export default function HomePage() {
               externalRecipeMessage={externalRecipeMessage}
               recipeForm={recipeForm}
               userRecipes={data.userRecipes}
+              selectedUserRecipeId={selectedUserRecipeId}
               cookingForm={cookingForm}
               cookingPreview={cookingPreview}
               activeIngredients={activeIngredients}
@@ -1731,6 +1738,7 @@ export default function HomePage() {
               onAddRecipe={addUserRecipe}
               onRecipeFormChange={setRecipeForm}
               onDeleteUserRecipe={deleteUserRecipe}
+              onSelectUserRecipe={setSelectedUserRecipeId}
               onCookingSubmit={addCookedDish}
               onCookingFormChange={setCookingForm}
               onAddCookingItem={addCookingFormItem}
@@ -3402,6 +3410,7 @@ function RecipesView({
   externalRecipeMessage,
   recipeForm,
   userRecipes,
+  selectedUserRecipeId,
   cookingForm,
   cookingPreview,
   activeIngredients,
@@ -3411,6 +3420,7 @@ function RecipesView({
   onAddRecipe,
   onRecipeFormChange,
   onDeleteUserRecipe,
+  onSelectUserRecipe,
   onCookingSubmit,
   onCookingFormChange,
   onAddCookingItem,
@@ -3428,6 +3438,7 @@ function RecipesView({
   externalRecipeMessage: string;
   recipeForm: RecipeFormState;
   userRecipes: UserRecipe[];
+  selectedUserRecipeId: string | null;
   cookingForm: CookingFormState;
   cookingPreview: ReturnType<typeof calculateCookedDishIngredients>;
   activeIngredients: Ingredient[];
@@ -3437,6 +3448,7 @@ function RecipesView({
   onAddRecipe: (event: FormEvent<HTMLFormElement>) => void;
   onRecipeFormChange: (value: RecipeFormState | ((current: RecipeFormState) => RecipeFormState)) => void;
   onDeleteUserRecipe: (id: string) => void;
+  onSelectUserRecipe: (id: string | null) => void;
   onCookingSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onCookingFormChange: (value: CookingFormState | ((current: CookingFormState) => CookingFormState)) => void;
   onAddCookingItem: (name?: string) => void;
@@ -3469,7 +3481,9 @@ function RecipesView({
       />
       <RegisteredUserRecipesSection
         userRecipes={userRecipes}
+        selectedRecipeId={selectedUserRecipeId}
         onDeleteRecipe={onDeleteUserRecipe}
+        onSelectRecipe={onSelectUserRecipe}
         onCookRecipe={(recipe) =>
           onStartCookingFromRecipe({
             title: recipe.name,
@@ -3852,11 +3866,15 @@ function RecipeFormSection({
 
 function RegisteredUserRecipesSection({
   userRecipes,
+  selectedRecipeId,
   onDeleteRecipe,
+  onSelectRecipe,
   onCookRecipe,
 }: {
   userRecipes: UserRecipe[];
+  selectedRecipeId: string | null;
   onDeleteRecipe: (id: string) => void;
+  onSelectRecipe: (id: string | null) => void;
   onCookRecipe: (recipe: UserRecipe) => void;
 }) {
   return (
@@ -3864,57 +3882,154 @@ function RegisteredUserRecipesSection({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <ClipboardList className="h-5 w-5 text-sea" aria-hidden />
-          <h3 className="text-lg font-bold">登録済みレシピ</h3>
+          <h3 className="text-lg font-bold">自分のレシピ</h3>
         </div>
         <span className="text-sm font-bold text-ink/60">{userRecipes.length}件</span>
       </div>
 
       <div className="mt-3 grid gap-3">
         {userRecipes.length === 0 ? (
-          <EmptyState text="新しいレシピを追加すると、ここから料理記録を始められます。" />
+          <EmptyState text="新しいレシピを追加すると、ここで一覧と詳細を確認できます。" />
         ) : (
-          userRecipes.map((recipe) => (
-            <article key={recipe.id} className="rounded-lg border border-ink/10 bg-paper p-3">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="font-bold leading-snug">{recipe.name}</h4>
-                    <span className="rounded-md bg-white px-2 py-1 text-xs font-bold text-sea">
-                      {recipe.genre}
-                    </span>
-                    <span className="rounded-md bg-white px-2 py-1 text-xs font-bold text-ink/60">
-                      {recipe.cookingTimeMinutes}分
-                    </span>
-                  </div>
-                  <p className="mt-1 max-w-full break-words text-sm leading-6 text-ink/60">
-                    {recipe.requiredIngredients.join("、")}
-                  </p>
-                  {recipe.notes && (
-                    <p className="mt-1 line-clamp-2 text-sm leading-6 text-ink/70">{recipe.notes}</p>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onDeleteRecipe(recipe.id)}
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-lg border border-ink/10 bg-white px-3 py-2 text-sm font-bold text-ink/55 hover:text-tomato"
-                >
-                  <Trash2 className="h-4 w-4" aria-hidden />
-                  削除
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => onCookRecipe(recipe)}
-                className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-honey px-4 py-2 text-sm font-bold text-ink sm:w-auto"
+          userRecipes.map((recipe) => {
+            const isSelected = selectedRecipeId === recipe.id;
+            const detailId = `user-recipe-detail-${recipe.id}`;
+
+            return (
+              <article
+                key={recipe.id}
+                className={`rounded-lg border p-3 transition ${
+                  isSelected ? "border-sea/30 bg-white shadow-sm" : "border-ink/10 bg-paper"
+                }`}
               >
-                <CheckCircle2 className="h-4 w-4" aria-hidden />
-                料理を作った
-              </button>
-            </article>
-          ))
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="font-bold leading-snug">{recipe.name || "名前なしのレシピ"}</h4>
+                      <span className="rounded-md bg-white px-2 py-1 text-xs font-bold text-sea">
+                        {recipe.genre || "自作"}
+                      </span>
+                      <span className="rounded-md bg-white px-2 py-1 text-xs font-bold text-ink/60">
+                        {recipe.cookingTimeMinutes}分
+                      </span>
+                    </div>
+                    <p className="mt-1 max-w-full break-words text-sm leading-6 text-ink/60">
+                      {recipe.requiredIngredients.length > 0
+                        ? recipe.requiredIngredients.join("、")
+                        : "材料未登録"}
+                    </p>
+                    {recipe.notes && !isSelected && (
+                      <p className="mt-1 line-clamp-2 text-sm leading-6 text-ink/70">{recipe.notes}</p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    aria-expanded={isSelected}
+                    aria-controls={detailId}
+                    onClick={() => onSelectRecipe(isSelected ? null : recipe.id)}
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70"
+                  >
+                    {isSelected ? (
+                      <ChevronDown className="h-4 w-4" aria-hidden />
+                    ) : (
+                      <ChevronRight className="h-4 w-4" aria-hidden />
+                    )}
+                    {isSelected ? "詳細を閉じる" : "詳細を見る"}
+                  </button>
+                </div>
+
+                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => onCookRecipe(recipe)}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-honey px-4 py-2 text-sm font-bold text-ink sm:w-auto"
+                  >
+                    <CheckCircle2 className="h-4 w-4" aria-hidden />
+                    料理を作った
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onDeleteRecipe(recipe.id)}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-lg border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/55 hover:text-tomato sm:w-auto"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden />
+                    削除
+                  </button>
+                </div>
+
+                {isSelected && <UserRecipeDetail id={detailId} recipe={recipe} />}
+              </article>
+            );
+          })
         )}
       </div>
     </section>
+  );
+}
+
+function UserRecipeDetail({ id, recipe }: { id: string; recipe: UserRecipe }) {
+  const noteLines = recipe.notes
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  return (
+    <div id={id} className="mt-4 border-t border-ink/10 pt-4">
+      <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+        <RecipeMetric label="ジャンル" value={recipe.genre || "自作"} />
+        <RecipeMetric label="時間" value={`${recipe.cookingTimeMinutes}分`} />
+        <RecipeMetric label="簡単度" value={`${recipe.easeLevel}/5`} />
+        <RecipeMetric label="節約度" value={`${recipe.savingLevel}/5`} />
+      </div>
+
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <UserRecipeIngredientGroup label="必要な材料・量" values={recipe.requiredIngredients} />
+        <UserRecipeIngredientGroup label="任意の材料・量" values={recipe.optionalIngredients} />
+      </div>
+
+      <div className="mt-3 rounded-lg border border-ink/10 bg-white p-3">
+        <p className="text-xs font-bold text-ink/55">作り方・メモ</p>
+        {noteLines.length > 0 ? (
+          <ol className="mt-2 space-y-1 text-sm leading-6 text-ink/75">
+            {noteLines.map((line, index) => (
+              <li key={`${recipe.id}-note-${index}`} className="break-words">
+                <span className="font-bold text-ink">{index + 1}. </span>
+                {line}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-2 text-sm font-bold text-ink/55">未登録</p>
+        )}
+      </div>
+
+      <div className="mt-3 grid gap-2 text-center sm:grid-cols-2">
+        <RecipeMetric label="保存日" value={formatRecipeSavedDate(recipe.createdAt)} />
+        <RecipeMetric label="更新日" value={formatRecipeSavedDate(recipe.updatedAt)} />
+      </div>
+    </div>
+  );
+}
+
+function UserRecipeIngredientGroup({ label, values }: { label: string; values: string[] }) {
+  return (
+    <div className="min-w-0 rounded-lg border border-ink/10 bg-white p-3">
+      <p className="text-xs font-bold text-ink/55">{label}</p>
+      {values.length === 0 ? (
+        <p className="mt-2 text-sm font-bold text-ink/55">未登録</p>
+      ) : (
+        <ul className="mt-2 flex flex-wrap gap-2">
+          {values.map((value, index) => (
+            <li
+              key={`${label}-${value}-${index}`}
+              className="max-w-full break-words rounded-md bg-leaf/10 px-2 py-1 text-xs font-bold text-leaf"
+            >
+              {value}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -4303,6 +4418,23 @@ function CookedDishHistorySection({
 
 function formatDishCost(cost: number | null): string {
   return cost === null ? "計算できません" : formatYen(Math.round(cost));
+}
+
+function formatRecipeSavedDate(value: string): string {
+  if (!value) {
+    return "未記録";
+  }
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "未記録";
+  }
+
+  return new Intl.DateTimeFormat("ja-JP", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).format(date);
 }
 
 function SettingsView({

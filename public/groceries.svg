@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 192" fill="none">
+<path d="M55 192Q-5 130 42 65T180 13V192" fill="#39795b" opacity=".48"/>
+<ellipse cx="97" cy="170" rx="68" ry="8" fill="#133d31" opacity=".52"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M88 98C78 55 95 24 117 39Q133 50 124 94" stroke="#efd8a2" stroke-width="6"/>
+<g transform="rotate(-25 59 88)">
+<rect x="44" y="22" width="30" height="103" rx="15" fill="#eaa14c"/>
+<path d="M48 79V45Q52 20 65 29Q73 32 69 62L63 90" fill="#ffc776"/>
+<path d="M51 41L63 36M51 56L66 49M51 71L65 64" stroke="#ffe2a2" stroke-width="6"/>
+</g>
+<path d="M108 92Q105 55 131 49Q155 34 149 59Q170 64 148 80Q159 101 116 110" fill="#9ac969"/>
+<path d="M111 102L143 59M135 70L147 67M127 81L126 67" stroke="#63974e" stroke-width="3"/>
+<path d="M83 81Q54 34 69 29Q82 25 88 63Q91 9 103 22Q113 29 93 72Q123 35 126 50Q130 66 92 87" fill="#74ac63"/>
+<path d="M65 81Q79 61 94 80Q111 58 123 79L106 126" fill="#ff9554"/>
+<path d="M69 84Q65 64 50 71Q32 73 41 95L58 111" fill="#dc6650"/>
+<path d="M50 73L43 64L55 69L64 60L61 72" fill="#91bd67"/>
+<path d="M38 85L133 85L140 166L54 171Z" fill="#f6d293"/>
+<path d="M133 85L151 76L149 158L140 166" fill="#be884c"/>
+<path d="M38 85L48 89L56 84L65 88L74 84L85 89L92 85L101 89L114 84L123 89L133 85" stroke="#ffe6ad" stroke-width="5"/>
+<path d="M67 101Q88 166 112 101" stroke="#b4844b" stroke-width="5"/>
+<path d="M67 99Q88 161 112 99" stroke="#fff1cb" stroke-width="5"/>
+<path d="M11 122Q22 101 37 115Q58 103 67 130Q70 160 46 164L27 163Q4 157 11 122" fill="#d85e3e"/>
+<path d="M18 125Q26 112 34 120" stroke="#ffad78" stroke-width="5"/>
+<path d="M37 118L21 109L34 111L32 102L41 112L56 108L47 117L51 125" fill="#70ac64"/>
+<path d="M152 118Q129 112 116 134Q106 159 133 170Q176 174 167 136Z" fill="#8bb360"/>
+<path d="M116 139Q127 122 151 129Q180 151 148 167Q120 176 116 139" fill="#bad989"/>
+<path d="M119 134Q143 134 145 166M128 154L140 143L155 140M135 149L128 144" stroke="#739b58" stroke-width="3"/>
+<path d="M20 66V78M14 72H26M154 26V36M149 31H159" stroke="#f8de8c" stroke-width="2.5"/>
+</g></svg>

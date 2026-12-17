@@ -5,26 +5,34 @@ export type RecurringExpenseFrequency = "monthly" | "weekly" | "yearly";
 export type RecurringExpenseStatus = "active" | "paused";
 
 export type PaymentMethod =
-  | "cash"
-  | "paypay"
-  | "credit_card"
-  | "transit_ic"
-  | "bank_transfer"
-  | "other";
+  "cash" | "paypay" | "credit_card" | "transit_ic" | "bank_transfer" | "other";
 
 export type IngredientStatus = "active" | "used" | "discarded";
 
-export type IngredientUnit = "個" | "本" | "袋" | "パック" | "g" | "kg" | "ml" | "L" | "その他";
+export type IngredientUnit =
+  | "個"
+  | "本"
+  | "袋"
+  | "パック"
+  | "g"
+  | "kg"
+  | "ml"
+  | "L"
+  | "玉"
+  | "枚"
+  | "束"
+  | "切れ"
+  | "丁"
+  | "合"
+  | "大さじ"
+  | "小さじ"
+  | "少々"
+  | "その他";
 
 export type ExpiryType = "best_before" | "use_by" | "none";
 
 export type StorageLocation =
-  | "room"
-  | "fridge"
-  | "freezer"
-  | "vegetable_room"
-  | "opened_fridge"
-  | "other";
+  "room" | "fridge" | "freezer" | "vegetable_room" | "opened_fridge" | "other";
 
 export type OpenedStatus = "unopened" | "opened";
 
@@ -55,7 +63,48 @@ export type IngredientDictionaryItem = {
   updatedAt?: string;
 };
 
+export type PurchaseLine = {
+  id: string;
+  name: string;
+  price: string;
+  count: string;
+  amount: string;
+  unit: IngredientUnit;
+  stock: boolean;
+  category: string;
+  storage: StorageLocation;
+  expiry: string;
+  kind: ExpiryType;
+  estimated?: boolean;
+  shoppingId?: string;
+};
+export type Material = {
+  name: string;
+  amount: string;
+  unit: IngredientUnit;
+  skip?: boolean;
+  lot?: string;
+  note?: string;
+};
+export type ShoppingItem = {
+  id: string;
+  name: string;
+  amount: number;
+  unit: IngredientUnit;
+  checked: boolean;
+  allocations?: { source: string; amount: number }[];
+  demand?: number;
+  sources: string[];
+};
 export type Transaction = {
+  store?: string;
+  planned?: boolean;
+  items?: PurchaseLine[];
+  discount?: number;
+  tax?: number;
+  recurringId?: string;
+  sample?: boolean;
+
   id: string;
   type: TransactionType;
   amount: number;
@@ -78,12 +127,28 @@ export type RecurringExpense = {
   paymentMethod: PaymentMethod;
   memo: string;
   status: RecurringExpenseStatus;
+  automatic?: boolean;
+  start?: string;
+  reflectedDates?: string[];
   reflectedMonthKeys: string[];
   createdAt: string;
   updatedAt: string;
 };
 
 export type Ingredient = {
+  original: number;
+  store?: string;
+  openedDate?: string;
+  frozenDate?: string;
+  estimated?: boolean;
+  conversion?: { amount: number; unit: IngredientUnit };
+  parentId?: string;
+  purchaseId?: string;
+  sample?: boolean;
+  unverified?: boolean;
+  waste?: { date: string; cost: number | null }[];
+  discarded?: number;
+  finishedDate?: string;
   id: string;
   name: string;
   price: number;
@@ -101,6 +166,13 @@ export type Ingredient = {
 };
 
 export type UserRecipe = {
+  materials: Material[];
+  servings: number;
+  photo?: string;
+  url?: string;
+  favorite?: boolean;
+  rating?: RecipeRating;
+  improvement?: string;
   id: string;
   name: string;
   requiredIngredients: string[];
@@ -130,6 +202,8 @@ export type CookedDishIngredient = {
 };
 
 export type CookedDish = {
+  materials?: Material[];
+  recipeId?: string;
   id: string;
   name: string;
   cookedDate: string;
@@ -146,7 +220,12 @@ export type CookedDish = {
 };
 
 export type HouseholdData = {
-  schemaVersion: 1;
+  schemaVersion: 2;
+  budgets: Record<string, number>;
+  mealPrice: number;
+  theme: "light" | "dark" | "auto";
+  shopping: ShoppingItem[];
+  favorites: string[];
   transactions: Transaction[];
   ingredients: Ingredient[];
   userRecipes: UserRecipe[];
@@ -155,7 +234,17 @@ export type HouseholdData = {
   recurringExpenses: RecurringExpense[];
 };
 
+export const foods = [
+  "自炊用食材",
+  "外食",
+  "コンビニ",
+  "飲み物",
+  "お酒",
+  "お菓子",
+  "食費その他",
+];
 export const expenseCategories = [
+  ...foods,
   "食費",
   "日用品",
   "交通",
@@ -177,13 +266,19 @@ export const paymentMethodLabels: Record<PaymentMethod, string> = {
   other: "その他",
 };
 
-export const recurringExpenseFrequencyLabels: Record<RecurringExpenseFrequency, string> = {
+export const recurringExpenseFrequencyLabels: Record<
+  RecurringExpenseFrequency,
+  string
+> = {
   monthly: "毎月",
   weekly: "毎週",
   yearly: "毎年",
 };
 
-export const recurringExpenseStatusLabels: Record<RecurringExpenseStatus, string> = {
+export const recurringExpenseStatusLabels: Record<
+  RecurringExpenseStatus,
+  string
+> = {
   active: "有効",
   paused: "停止中",
 };
@@ -193,6 +288,15 @@ export const ingredientUnitOptions: IngredientUnit[] = [
   "本",
   "袋",
   "パック",
+  "玉",
+  "枚",
+  "束",
+  "切れ",
+  "丁",
+  "合",
+  "大さじ",
+  "小さじ",
+  "少々",
   "g",
   "kg",
   "ml",

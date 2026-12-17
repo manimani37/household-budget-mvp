@@ -1,19 +1,26 @@
 {
   "name": "manual-household-mvp",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/prepare-ocr.mjs && next dev",
+    "build": "node scripts/prepare-ocr.mjs && next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.cjs",
+    "lint": "node tests/lint.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:ocr": "node tests/ocr.cjs"
   },
   "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/jpn": "1.0.0",
     "lucide-react": "1.21.0",
     "next": "16.2.9",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "tesseract.js": "7.0.0"
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
   },
   "devDependencies": {
     "@types/node": "26.0.0",

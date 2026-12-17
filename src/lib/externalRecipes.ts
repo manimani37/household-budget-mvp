@@ -276,15 +276,7 @@ function matchesMaterial(
     return false;
   }
 
-  if (matchIngredients(material, ingredient.canonicalName, dictionary)) {
-    return true;
-  }
-
-  return (
-    normalizedMaterial.includes(ingredient.normalizedName) ||
-    ingredient.normalizedName.includes(normalizedMaterial) ||
-    normalizedMaterial.includes(normalizeIngredientName(ingredient.canonicalName))
-  );
+  return matchIngredients(material.replace(/^[★☆●◎・]+/,"").replace(/[（(].*$/,""),ingredient.canonicalName,dictionary);
 }
 
 function isCommonPantryMaterial(material: string): boolean {

@@ -47,7 +47,7 @@ export const initialIngredientDictionary: IngredientDictionaryItem[] = [
   base("carrot", "にんじん", ["人参", "ニンジン", "carrot"], "野菜", "vegetable_room", 14, ["炒め物", "スープ", "煮物"], ["常備", "彩り"], ["玉ねぎ", "じゃがいも", "鶏肉", "キャベツ"]),
   base("potato", "じゃがいも", ["じゃが芋", "ジャガイモ", "馬鈴薯", "potato"], "野菜", "room", 21, ["煮物", "洋食", "スープ"], ["常備", "節約"], ["玉ねぎ", "にんじん", "チーズ", "ベーコン", "鶏肉"]),
   base("bean-sprout", "もやし", ["モヤシ", "bean sprout", "bean sprouts"], "野菜", "fridge", 3, ["炒め物", "ナムル", "節約料理"], ["節約", "簡単", "かさ増し"], ["豚肉", "卵", "ねぎ", "キャベツ", "キムチ"]),
-  base("tomato", "トマト", ["とまと", "ミニトマト", "プチトマト", "tomato"], "野菜", "vegetable_room", 7, ["サラダ", "洋食", "スープ", "朝食"], ["彩り", "簡単"], ["卵", "チーズ", "ベーコン", "玉ねぎ", "きゅうり"]),
+  base("tomato", "トマト", ["とまと", "tomato"], "野菜", "vegetable_room", 7, ["サラダ", "洋食", "スープ", "朝食"], ["彩り", "簡単"], ["卵", "チーズ", "ベーコン", "玉ねぎ", "きゅうり"]),
   base("cucumber", "きゅうり", ["キュウリ", "胡瓜", "cucumber"], "野菜", "vegetable_room", 5, ["サラダ", "和え物", "副菜"], ["簡単", "さっぱり"], ["トマト", "ツナ", "マヨネーズ", "味噌"]),
   base("lettuce", "レタス", ["れたす", "lettuce"], "野菜", "vegetable_room", 5, ["サラダ", "朝食", "付け合わせ"], ["簡単"], ["トマト", "ハム", "チーズ", "食パン", "ツナ"]),
   base("hakusai", "白菜", ["はくさい", "ハクサイ", "napa cabbage"], "野菜", "vegetable_room", 10, ["鍋", "スープ", "煮物"], ["かさ増し", "節約"], ["豚肉", "鶏肉", "豆腐", "味噌", "ねぎ"]),
@@ -59,10 +59,15 @@ export const initialIngredientDictionary: IngredientDictionaryItem[] = [
   base("shimeji", "しめじ", ["シメジ", "ぶなしめじ"], "野菜", "fridge", 5, ["炒め物", "スープ", "和食"], ["低カロリー"], ["卵", "ご飯", "鶏肉", "味噌"], "mushroom"),
   base("enoki", "えのき", ["エノキ", "えのきだけ", "榎"], "野菜", "fridge", 5, ["鍋", "スープ", "和食"], ["低カロリー", "節約"], ["豚肉", "豆腐", "ねぎ", "味噌"], "mushroom"),
   base("shiitake", "しいたけ", ["椎茸", "シイタケ", "shiitake"], "野菜", "fridge", 5, ["煮物", "炒め物", "和食"], ["うま味"], ["鶏肉", "ねぎ", "豆腐", "ご飯"], "mushroom"),
-  base("pork", "豚肉", ["豚", "ぶた肉", "豚こま", "豚バラ", "豚ロース", "ポーク", "pork"], "肉・魚", "fridge", 3, ["炒め物", "丼", "和食", "節約料理"], ["たんぱく質", "節約"], ["キャベツ", "もやし", "玉ねぎ", "キムチ", "にんじん", "ねぎ"]),
-  base("chicken", "鶏肉", ["鶏", "とり肉", "鳥肉", "鶏もも", "鶏むね", "ささみ", "チキン", "chicken"], "肉・魚", "fridge", 3, ["丼", "炒め物", "煮物", "洋食"], ["たんぱく質", "節約"], ["卵", "玉ねぎ", "ねぎ", "ご飯", "じゃがいも"]),
-  base("beef", "牛肉", ["牛", "ぎゅう肉", "牛こま", "牛バラ", "ビーフ", "beef"], "肉・魚", "fridge", 3, ["炒め物", "丼", "洋食"], ["たんぱく質"], ["玉ねぎ", "ご飯", "じゃがいも", "ピーマン"]),
-  base("ground-meat", "ひき肉", ["挽肉", "ミンチ", "合い挽き", "合挽き", "ground meat"], "肉・魚", "fridge", 2, ["炒め物", "丼", "カレー", "中華"], ["節約", "たんぱく質"], ["豆腐", "なす", "玉ねぎ", "ピーマン", "トマト"]),
+  base("pork", "豚肉", ["豚", "ぶた肉", "ポーク", "pork"], "肉・魚", "fridge", 3, ["炒め物", "丼", "和食", "節約料理"], ["たんぱく質", "節約"], ["キャベツ", "もやし", "玉ねぎ", "キムチ", "にんじん", "ねぎ"]),
+  base("chicken", "鶏肉", ["鶏", "とり肉", "鳥肉", "チキン", "chicken"], "肉・魚", "fridge", 3, ["丼", "炒め物", "煮物", "洋食"], ["たんぱく質", "節約"], ["卵", "玉ねぎ", "ねぎ", "ご飯", "じゃがいも"]),
+  base("beef", "牛肉", ["牛", "ぎゅう肉", "ビーフ", "beef"], "肉・魚", "fridge", 3, ["炒め物", "丼", "洋食"], ["たんぱく質"], ["玉ねぎ", "ご飯", "じゃがいも", "ピーマン"]),
+  // Separate cuts keep their own price history and can only be suggested as alternatives.
+  base("mini-tomato","ミニトマト",["プチトマト"],"野菜","vegetable_room",7,["サラダ"],[],[],"tomato"),
+  ...[["豚こま","pork"],["豚バラ","pork"],["豚ロース","pork"],["鶏もも","chicken"],["鶏むね","chicken"],["ささみ","chicken"],["牛こま","beef"],["牛バラ","beef"]].map(([name,group])=>base(group+"-"+name,name,[name+"肉"],"肉・魚","fridge",3,["炒め物"],[],[],group)),
+  base("mixed-ground","合挽き肉",["合い挽き","合挽き","合いびき肉","合い挽き肉"],"肉・魚","fridge",2,["炒め物"],[],[],"ground-meat"),
+  base("ground-pork","豚ひき肉",["豚挽肉","豚ミンチ","豚挽き肉"],"肉・魚","fridge",2,["中華"],[],["キャベツ"],"ground-meat"),
+  base("ground-meat", "ひき肉", ["挽肉", "ミンチ", "ground meat"], "肉・魚", "fridge", 2, ["炒め物", "丼", "カレー", "中華"], ["節約", "たんぱく質"], ["豆腐", "なす", "玉ねぎ", "ピーマン", "トマト"]),
   base("bacon", "ベーコン", ["bacon"], "肉・魚", "fridge", 7, ["朝食", "洋食", "スープ"], ["簡単", "うま味"], ["卵", "チーズ", "玉ねぎ", "キャベツ", "トマト"]),
   base("ham", "ハム", ["ロースハム", "ham"], "肉・魚", "fridge", 7, ["朝食", "サンドイッチ", "炒め物"], ["簡単"], ["卵", "チーズ", "レタス", "食パン", "きゅうり"]),
   base("sausage", "ウインナー", ["ウィンナー", "ソーセージ", "sausage"], "肉・魚", "fridge", 7, ["朝食", "炒め物", "スープ"], ["簡単"], ["卵", "キャベツ", "じゃがいも", "ケチャップ"]),
@@ -147,22 +152,9 @@ export function findIngredientByName(
   dictionary: IngredientDictionaryItem[] = initialIngredientDictionary,
 ): IngredientDictionaryItem | null {
   const normalizedName = normalizeIngredientName(name);
-  const exact = dictionary.find((item) =>
-    getSearchNames(item).some((candidate) => candidate === normalizedName),
-  );
-  if (exact) {
-    return exact;
-  }
-
-  return (
-    dictionary
-      .flatMap((item) => getSearchNames(item).map((candidate) => ({ item, candidate })))
-      .filter(({ candidate }) => candidate.length >= 2)
-      .sort((a, b) => b.candidate.length - a.candidate.length)
-      .find(
-        ({ candidate }) => normalizedName.includes(candidate) || candidate.includes(normalizedName),
-      )?.item ?? null
-  );
+  if(!normalizedName)return null;
+  return dictionary.find(item=>normalizeIngredientName(item.displayName)===normalizedName)
+  ??dictionary.find(item=>getSearchNames(item).includes(normalizedName))??null;
 }
 
 export function getCanonicalIngredient(
@@ -216,20 +208,7 @@ export function matchIngredients(
   if (first.dictionaryId && first.dictionaryId === second.dictionaryId) {
     return true;
   }
-  if (first.groupId && first.groupId === second.groupId) {
-    return true;
-  }
-  if (first.category !== "未分類" && first.category === second.category) {
-    const firstName = normalizeIngredientName(first.canonicalName);
-    const secondName = normalizeIngredientName(second.canonicalName);
-    return firstName.includes(secondName) || secondName.includes(firstName);
-  }
-
-  const normalizedA = normalizeIngredientName(a);
-  const normalizedB = normalizeIngredientName(b);
-  return normalizedA.length >= 2 && normalizedB.length >= 2
-    ? normalizedA.includes(normalizedB) || normalizedB.includes(normalizedA)
-    : false;
+  return Boolean(first.normalizedName)&&first.normalizedName===second.normalizedName;
 }
 
 export function areCompatibleIngredients(
